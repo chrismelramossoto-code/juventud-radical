@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dios te ama</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            padding: 50px; 
+            background: linear-gradient(to bottom, #fff0e6, #ffd6b3);
+            color: #333;
+        }
+        h1 { font-size: 2em; margin-bottom: 20px; }
+        button { 
+            font-size: 18px; 
+            padding: 10px 20px; 
+            margin: 10px; 
+            cursor: pointer; 
+            background-color: #ff944d; 
+            border: none; 
+            border-radius: 8px;
+            color: white;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+        button:hover { 
+            background-color: #e67300;
+            transform: scale(1.05);
+        }
+        .mensaje { 
+            margin-top: 30px; 
+            font-size: 18px; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .firma { 
+            margin-top: 25px; 
+            font-weight: bold; 
+            font-style: italic; 
+            color: #b34700; 
+            font-size: 1.2em; 
+            animation: fadeInUp 1.5s ease-in-out;
+        }
+        .extra-buttons {
+            margin-top: 20px;
+        }
+        .extra-buttons a {
+            display: inline-block;
+            margin: 5px;
+            text-decoration: none;
+            background: #25d366;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .extra-buttons a:hover {
+            background: #1da851;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <h1>¿Crees en Dios?</h1>
+    <button onclick="mostrarMensaje('si')">Sí</button>
+    <button onclick="mostrarMensaje('no')">No</button>
+
+    <div id="resultado" class="mensaje" style="display: none;"></div>
+
+    <div class="extra-buttons">
+        <button onclick="mostrarVersiculo()">📖 Otro Versículo</button>
+        <a id="shareWhatsapp" target="_blank">📲 Compartir en WhatsApp</a>
+    </div>
+
+<audio id="musica" src="Inspiring Cinematic Background Music For Videos(MP3_160K).mp3" autoplay loop></audio>
+
+
+    <script>
+        function mostrarMensaje(respuesta) {
+            let mensaje = "";
+            if (respuesta === "si") {
+                mensaje = `
+                    <p><strong>¡Qué alegría! Sigue buscando a Dios cada día.</strong></p>
+                    <p><em>Salmo 37:4</em> - Deléitate asimismo en Jehová, y él te concederá las peticiones de tu corazón.</p>
+                `;
+            } else {
+                mensaje = `
+                    <p><strong>Dios te ama, aunque aún no lo conozcas.</strong></p>
+                    <p><em>Apocalipsis 3:20</em> - He aquí, yo estoy a la puerta y llamo; si alguno oye mi voz y abre la puerta,<br>
+                    entraré a él, y cenaré con él, y él conmigo.</p>
+                `;
+            }
+            document.getElementById("resultado").innerHTML = mensaje + `<div class="firma">Att: Juventud Radical</div>`;
+            document.getElementById("resultado").style.display = "block";
+
+            document.getElementById("musica").play();
+
+            document.getElementById("shareWhatsapp").href = `https://wa.me/?text=${encodeURIComponent('Dios te ama ❤️ y tiene un plan para ti. Visita este mensaje: ' + window.location.href)}`;
+        }
+
+        function mostrarVersiculo() {
+            const versiculos = [
+                "Filipenses 4:13 - Todo lo puedo en Cristo que me fortalece.",
+                "Jeremías 29:11 - Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová...",
+                "Salmo 23:1 - Jehová es mi pastor; nada me faltará.",
+                "Juan 8:12 - Yo soy la luz del mundo; el que me sigue no andará en tinieblas.",
+                "Isaías 41:10 - No temas, porque yo estoy contigo...",
+                "Romanos 8:28 - Todas las cosas cooperan para bien a los que aman a Dios.",
+                "Mateo 11:28 - Venid a mí todos los que estáis trabajados y cargados...",
+                "Proverbios 3:5 - Confía en Jehová con todo tu corazón...",
+                "Salmo 46:1 - Dios es nuestro amparo y fortaleza...",
+                "Juan 3:16 - Porque de tal manera amó Dios al mundo...",
+                "Efesios 2:8 - Por gracia sois salvos por medio de la fe...",
+                "Salmo 91:1 - El que habita al abrigo del Altísimo...",
+                "Hebreos 13:5 - No te desampararé, ni te dejaré.",
+                "Isaías 40:31 - Los que esperan a Jehová tendrán nuevas fuerzas.",
+                "2 Corintios 5:17 - Si alguno está en Cristo, nueva criatura es.",
+                "Romanos 10:9 - Si confiesas con tu boca que Jesús es el Señor...",
+                "Mateo 6:33 - Buscad primeramente el reino de Dios...",
+                "Salmo 100:5 - Porque Jehová es bueno; para siempre es su misericordia.",
+                "Juan 14:6 - Yo soy el camino, la verdad y la vida.",
+                "1 Juan 4:8 - El que no ama, no ha conocido a Dios; porque Dios es amor.",
+                "Salmo 27:1 - Jehová es mi luz y mi salvación.",
+                "Romanos 5:8 - Mas Dios muestra su amor para con nosotros...",
+                "Isaías 53:5 - Por sus heridas fuimos nosotros curados.",
+                "Hebreos 11:1 - La fe es la certeza de lo que se espera...",
+                "1 Pedro 5:7 - Echad toda vuestra ansiedad sobre Él...",
+                "Gálatas 2:20 - Con Cristo estoy juntamente crucificado...",
+                "Mateo 5:14 - Vosotros sois la luz del mundo.",
+                "Lucas 6:38 - Dad, y se os dará...",
+                "Colosenses 3:23 - Todo lo que hagáis, hacedlo de corazón...",
+                "Santiago 1:5 - Si alguno de vosotros tiene falta de sabiduría...",
+                "1 Tesalonicenses 5:16 - Estad siempre gozosos.",
+                "Salmo 34:8 - Gustad, y ved que es bueno Jehová.",
+                "Romanos 12:2 - No os conforméis a este siglo...",
+                "Juan 15:13 - Nadie tiene mayor amor que este...",
+                "Salmo 19:1 - Los cielos cuentan la gloria de Dios...",
+                "Isaías 26:3 - Tú guardarás en completa paz a aquel cuyo pensamiento en ti persevera.",
+                "Hebreos 4:16 - Acerquémonos confiadamente al trono de la gracia.",
+                "2 Timoteo 1:7 - Dios no nos ha dado espíritu de cobardía...",
+                "1 Corintios 10:13 - Fiel es Dios, que no os dejará ser tentados más de lo que podéis resistir.",
+                "Salmo 121:1 - Alzaré mis ojos a los montes...",
+                "Juan 16:33 - En el mundo tendréis aflicción, pero confiad; yo he vencido al mundo."
+            ];
+            const random = versiculos[Math.floor(Math.random() * versiculos.length)];
+            alert(random);
+        }
+    </script>
+</body>
+</html>
